@@ -1,0 +1,6 @@
+# Product story and Motion expansion
+Goal: enrich the approved research-lab landing, Q mark and demo with four stages of the actual engine, paper trading boundaries and useful FAQs.
+- Verified public-facing capability categories only: public README-equivalent descriptions of historical spot/futures data, backtests, fees/cost assumptions, repeat validation on a separate period, out-of-sample evidence and paper simulation. Do not copy strategies, parameters, metrics, CSVs, connections, credential names, or private source URLs.
+- Add typed presentation content in lib/quantbot-lab/workflow.ts. Add a keyboard-operable lab explorer, finite SVG diagram animation, scroll progress, section reveal and simulation comparison. Retain the existing chart and both states. Use CSS/DOM reduced motion and keep rendered core content visible without JS.
+- Write red → green checks for distinct stages, anchored sections, symbols, Motion and public boundaries. Run lint/build, exercise all stage buttons and chart on mobile/desktop, validate reduced-motion, overflow and keyboard.
+- Commit on the isolated branch and save a binary format-patch. Deploy an isolated unindexed Vercel Preview with only landing files and no production aliases; verify cloud browser and give Tomás the link.
