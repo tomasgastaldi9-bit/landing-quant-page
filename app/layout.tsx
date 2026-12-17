@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Navbar } from "@/components/navbar";
 import { CommandPalette } from "@/components/command-palette";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
+import { LegacyOnly } from "@/components/quantbot-lab/legacy-only";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -17,7 +18,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://quantbot.ai",
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://quantbot.operia.website",
   ),
   title: {
     default: "QuantBot | Institutional Quant Research Terminal",
@@ -111,10 +112,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Navbar />
+        <LegacyOnly><Navbar /></LegacyOnly>
         {children}
-        <CommandPalette />
-        <ThemeSwitcher />
+        <LegacyOnly><CommandPalette /><ThemeSwitcher /></LegacyOnly>
       </body>
     </html>
   );
