@@ -47,11 +47,11 @@ export function HeroOrbit() {
       </g>
     </svg>
     <button type="button" className={s.orbitReplay} data-orbit-replay hidden={!ready} disabled={reduce}
-      aria-controls="quantbot-orbit" aria-label="Repetir animación de la Q" onClick={replay}>
+      aria-controls="quantbot-orbit" aria-label="Replay the Q animation" onClick={replay}>
       <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none">
         <path d="M12.9 6A5.1 5.1 0 1 0 12.5 11m.5-8.1v3.3H9.6" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      Repetir animación
+      Replay animation
     </button>
   </>;
 }

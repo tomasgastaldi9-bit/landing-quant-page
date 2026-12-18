@@ -10,10 +10,10 @@ test("home renders the dedicated public QuantBot research landing", () => {
 });
 test("visual entry communicates the demo boundary and does not offer a fake sign-up", () => {
   const landing = file("components/quantbot-lab/research-landing.tsx");
-  assert.match(landing, /Probá ideas de trading/);
-  assert.match(landing, /antes de arriesgar capital/);
-  assert.match(landing, /datos de ejemplo/i);
-  assert.match(landing, /Sin trading en vivo/);
+  assert.match(landing, /Test trading ideas/);
+  assert.match(landing, /before risking capital/);
+  assert.match(landing, /illustrative data/i);
+  assert.match(landing, /No live trading/);
   assert.doesNotMatch(landing, /href=["']\/(request-access|login|dashboard)["']|Request Access|System Online/);
 });
 test("synthetic exercise keeps adjustment and unseen evaluation periods disjoint and ordered", async () => {
@@ -39,4 +39,13 @@ test("landing introduces animation through Motion and retains a reduced-motion p
   assert.match(chart, /motion\.rect/);
   assert.match(chart, /data-hero-focus/);
   assert.match(reveal, /once:\s*true/);
+});
+test("English landing and social card retain the approved three-stage Method", () => {
+  assert.match(file("app/page.tsx"), /locale: "en_US"/);
+  assert.match(file("app/page.tsx"), /quantbot-lab-og-en\.png/);
+  const landing = file("components/quantbot-lab/research-landing.tsx");
+  assert.match(landing, /<div lang="en"/);
+  assert.match(landing, /<MethodFlow steps=\{method\}/);
+  const method = file("components/quantbot-lab/method-flow.tsx");
+  for (const pattern of [/useInView\(ref, \{ once: true/, /useReducedMotion\(\)/, /data-method-trace/, /Out of sample/]) assert.match(method, pattern);
 });

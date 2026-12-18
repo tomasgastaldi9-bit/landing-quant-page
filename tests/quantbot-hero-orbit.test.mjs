@@ -22,7 +22,7 @@ test("the approved orbital mark gets a finite diagonal entrance and a static red
 test("the orbital cue can be replayed after page load without ever animating the chart", () => {
   const orbit = source("components/quantbot-lab/hero-orbit.tsx");
   const css = source("components/quantbot-lab/research-hero.module.css");
-  assert.match(orbit, /Repetir animación de la Q/);
+  assert.match(orbit, /Replay the Q animation/);
   assert.match(orbit, /disabled=\{reduce\}/);
   assert.match(orbit, /data-orbit-trace/);
   assert.match(orbit, /strokeDashoffset: \[1, 0\]/);

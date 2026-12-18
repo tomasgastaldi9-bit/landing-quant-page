@@ -41,21 +41,21 @@ export function ResearchDemo() {
       <motion.div aria-hidden="true" className={s.pointerLight} style={{ background: pointerGlow, opacity: light }} data-hero-pointer />
       <div className={s.instrumentContent}>
         <header className={s.instrumentBar}>
-          <span className={s.brandSignal}><i aria-hidden="true" /> QUANTBOT / SESIÓN 01</span>
-          <span className={s.synthetic}>DATOS SINTÉTICOS</span>
+          <span className={s.brandSignal}><i aria-hidden="true" /> QUANTBOT / SESSION 01</span>
+          <span className={s.synthetic}>SYNTHETIC DATA</span>
         </header>
 
         <div className={s.chartHeader}>
           <div>
-            <p>CUADERNO DE INVESTIGACIÓN</p>
-            <h2 id="demo-title">Una serie, dos tramos</h2>
+            <p>RESEARCH NOTEBOOK</p>
+            <h2 id="demo-title">One series, two periods</h2>
           </div>
-          <div className={s.chartLegend}>SERIE ILUSTRATIVA</div>
+          <div className={s.chartLegend}>ILLUSTRATIVE SERIES</div>
         </div>
 
         <figure className={s.visual}>
           <div className={s.chart}>
-            <svg role="img" aria-label="Serie sintética separada en ajuste y evaluación, sin escala de rendimientos" viewBox="0 0 432 200" preserveAspectRatio="none">
+            <svg role="img" aria-label="Synthetic series split into tuning and evaluation periods, with no returns scale" viewBox="0 0 432 200" preserveAspectRatio="none">
               <defs>
                   <linearGradient id={id+"-area"} x1="0" y1="0" x2="0" y2="1">
                   <stop stopColor="#55d9e0" stopOpacity="0.16"/>
@@ -72,14 +72,14 @@ export function ResearchDemo() {
               <polyline data-hero-curve points={graph} stroke="#75e1e1" strokeWidth="2.1" strokeLinecap="round"
                 strokeLinejoin="round" fill="none" vectorEffect="non-scaling-stroke" />
             </svg>
-            <div className={s.axis} aria-hidden="true"><span>A · AJUSTE</span><span>B · EVALUACIÓN</span></div>
+            <div className={s.axis} aria-hidden="true"><span>A · TUNING</span><span>B · EVALUATION</span></div>
           </div>
 
-          <figcaption>Ejemplo sintético. No representa rendimientos reales.</figcaption>
+          <figcaption>Synthetic example. Does not represent real returns.</figcaption>
         </figure>
 
         <div className={s.demoDetail}>
-          <div className={base.phaseControls+" "+s.phaseControls} role="group" aria-label="Elegí qué tramo revisar">
+          <div className={base.phaseControls+" "+s.phaseControls} role="group" aria-label="Choose a period to review">
             {demoPeriods.map((period) => (
               <button type="button" key={period.id} aria-pressed={phase === period.id}
                 aria-controls="lab-phase-explanation" onClick={() => setPhase(period.id)}>

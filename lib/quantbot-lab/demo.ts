@@ -1,15 +1,15 @@
 export const demoPeriods = [
   {
     id: "adjust",
-    label: "Ajuste",
-    title: "Ajustar con el tramo A",
-    description: "En este tramo definís y ajustás las reglas. Todavía no usás los datos que reservaste para evaluar.",
+    label: "Tuning",
+    title: "Tune on period A",
+    description: "Define and tune the rules on this period. Keep the evaluation data untouched.",
   },
   {
     id: "evaluate",
-    label: "Evaluación",
-    title: "Evaluar con el tramo B",
-    description: "En este tramo medís las reglas sin volver a ajustarlas. Así la prueba no reutiliza los datos con los que diseñaste la estrategia.",
+    label: "Evaluation",
+    title: "Evaluate on period B",
+    description: "Test the rules without tuning them again. This keeps the evaluation separate from the data used to design the strategy.",
   },
 ] as const;
 

@@ -1,3 +1,4 @@
+import { MethodFlow } from "./method-flow";
 import { ResearchDemo } from "./research-demo";
 import { HeroOrbit } from "./hero-orbit";
 import { Reveal } from "./reveal";
@@ -8,18 +9,18 @@ import hero from "./research-hero.module.css";
 const method = [
   {
     number: "01",
-    title: "Preparar datos",
-    copy: "Ordená series históricas de mercados cripto. Separá desde el inicio los datos de ajuste de los que vas a reservar para evaluar.",
+    title: "Prepare the data",
+    copy: "Organize historical crypto market data. Set aside an evaluation period before tuning the strategy.",
   },
   {
     number: "02",
-    title: "Probar las reglas",
-    copy: "Simulá cómo se habría comportado una estrategia y tené en cuenta el costo de operar, en vez de mirar solo la curva.",
+    title: "Backtest the rules",
+    copy: "Simulate how the strategy would have behaved, accounting for trading costs rather than looking at the curve alone.",
   },
   {
     number: "03",
-    title: "Evaluar por separado",
-    copy: "Medí las reglas en un período que no usaste para ajustarlas. Un buen resultado en el histórico no garantiza que se repita.",
+    title: "Evaluate out of sample",
+    copy: "Evaluate the rules on a period you did not use for tuning. Strong historical results may not repeat.",
   },
 ];
 
@@ -43,15 +44,15 @@ function OrbitMark() {
 
 export function ResearchLanding() {
   return (
-    <div lang="es-AR" className={s.site}>
+    <div lang="en" className={s.site}>
       <LabMotion />
       <header className={s.masthead}>
         <div className={s.width + " " + s.headerInner}>
-          <a className={s.wordmark} href="#main" aria-label="QuantBot, inicio"><OrbitMark /><span>QuantBot</span></a>
-          <nav className={s.nav} aria-label="Secciones de QuantBot">
-            <a href="#flujo">Flujo</a>
-            <a className={s.methodNav} href="#metodo">Método</a>
-            <a className={s.simNav} href="#simulacion">Simulación</a>
+          <a className={s.wordmark} href="#main" aria-label="QuantBot home"><OrbitMark /><span>QuantBot</span></a>
+          <nav className={s.nav} aria-label="QuantBot sections">
+            <a href="#flujo">Workflow</a>
+            <a className={s.methodNav} href="#metodo">Method</a>
+            <a className={s.simNav} href="#simulacion">Simulation</a>
             <a href="#demo">Demo <Arrow /></a>
           </nav>
         </div>
@@ -62,15 +63,15 @@ export function ResearchLanding() {
           <HeroOrbit />
           <div className={s.width + " " + hero.heroGrid}>
           <div className={hero.heroCopy}>
-            <Reveal><p className={hero.heroIndex}>INVESTIGACIÓN CUANTITATIVA <small> / LAB 01</small></p></Reveal>
-            <Reveal delay={0.08}><h1 id="hero-title" className={hero.heroTitle}>Probá ideas de trading <span>antes de arriesgar capital.</span></h1></Reveal>
-            <Reveal delay={0.17}><p className={hero.heroLede}>QuantBot es un laboratorio en Python para probar estrategias con datos históricos, incorporar costos y evaluar con datos que no usaste para ajustarlas.</p></Reveal>
+            <Reveal><p className={hero.heroIndex}>QUANTITATIVE RESEARCH <small> / LAB 01</small></p></Reveal>
+            <Reveal delay={0.08}><h1 id="hero-title" className={hero.heroTitle}>Test trading ideas <span>before risking capital.</span></h1></Reveal>
+            <Reveal delay={0.17}><p className={hero.heroLede}>QuantBot is a Python research lab for backtesting strategies, accounting for trading costs, and evaluating rules on data held out from tuning.</p></Reveal>
             <Reveal delay={0.24}>
               <div className={s.actions}>
-              <a href="#demo" className={s.primary}>Ver la demo <Arrow /></a>
-              <a href="#metodo" className={s.secondary}>Cómo funciona <Arrow down /></a>
+              <a href="#demo" className={s.primary}>Try the demo <Arrow /></a>
+              <a href="#metodo" className={s.secondary}>How it works <Arrow down /></a>
             </div>
-            <p className={hero.instrumentNote}>Datos de ejemplo · Sin trading en vivo ni capital real</p>
+            <p className={hero.instrumentNote}>Illustrative data · No live trading or real capital</p>
             </Reveal>
           </div>
           <Reveal delay={0.14}><ResearchDemo /></Reveal>
@@ -82,25 +83,13 @@ export function ResearchLanding() {
         <section id="metodo" className={s.method} aria-labelledby="method-title">
           <div className={s.width}>
             <Reveal onScroll>
-            <p className={s.kicker}><i aria-hidden="true" /> MÉTODO</p>
+            <p className={s.kicker}><i aria-hidden="true" /> METHOD</p>
             <div className={s.methodHeader}>
-              <h2 id="method-title">De una hipótesis a una prueba.</h2>
-              <p>El objetivo es saber qué evaluaste, con qué datos y qué límites tiene el resultado.</p>
+              <h2 id="method-title">From hypothesis to evidence.</h2>
+              <p>Know what you tested, which data you used, and what the results can tell you.</p>
             </div>
             </Reveal>
-            <Reveal onScroll delay={0.09}>
-            <ol className={s.steps} aria-label="Pasos de investigación">
-              {method.map(({ number, title, copy }) => (
-                <li key={number}>
-                  <Reveal onScroll delay={(Number(number) - 1) * 0.105}>
-                    <span aria-hidden="true" className={s.stepNumber}>{number}</span>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-            </Reveal>
+            <MethodFlow steps={method} />
           </div>
         </section>
         <SimulationStory />
@@ -109,8 +98,8 @@ export function ResearchLanding() {
 
       <footer className={s.footer}>
         <div className={s.width + " " + s.footerInner}>
-          <div><p className={s.footerBrand}><OrbitMark /><span>QuantBot</span></p><a href="https://operia.website">Un proyecto de Operia <Arrow /></a></div>
-          <p>Herramienta de investigación. No es asesoramiento financiero ni una recomendación de inversión.</p>
+          <div><p className={s.footerBrand}><OrbitMark /><span>QuantBot</span></p><a href="https://operia.website">A project by Operia <Arrow /></a></div>
+          <p>For research only. Not financial advice or an investment recommendation.</p>
         </div>
       </footer>
     </div>
