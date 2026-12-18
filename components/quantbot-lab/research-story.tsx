@@ -10,9 +10,9 @@ import s from "./research-story.module.css";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const questions = [
-  ["¿Es un bot que opera por mí?", "No. QuantBot es un proyecto de investigación y simulación. Esta página no ejecuta órdenes ni se conecta a cuentas."],
-  ["¿Qué cambia entre backtesting y paper trading?", "El backtest prueba una regla sobre un histórico. El paper trading permite observar la lógica en un entorno de práctica, sin exponer dinero real."],
-  ["¿Las curvas de esta página muestran resultados reales?", "No. Son esquemas y series ilustrativas. No muestran rendimiento real ni predicen resultados futuros."],
+  ["Will the bot trade for me?", "No. QuantBot is a research and simulation project. This page does not place orders or connect to accounts."],
+  ["How do backtesting and paper trading differ?", "Backtesting applies a rule to historical data. Paper trading lets you observe it in a practice environment without risking real money."],
+  ["Do these charts show real results?", "No. They are illustrations and synthetic series. They do not show actual performance or predict future results."],
 ] as const;
 type Stage = (typeof workflowStages)[number];
 
@@ -31,7 +31,7 @@ export function LabMotion() {
 function StageDiagram({ stage }: { stage: Stage }) {
   const reduce = useReducedMotion();
   return <div className={s.diagram} data-stage-visual={stage.id} aria-hidden="true">
-    <p className={s.diagramLabel}>ESQUEMA ILUSTRATIVO</p>
+    <p className={s.diagramLabel}>ILLUSTRATIVE CHART</p>
     <svg viewBox="0 0 350 143" fill="none">
       {[26,55,84,113].map(level => <path key={level} d={"M17 "+level+" H334"} stroke="#2a4051" strokeWidth="1" />)}
       {[55,114,173,232,291].map(level => <path key={level} d={"M"+level+" 15 V122"} stroke="#203343" strokeWidth="1" />)}
@@ -58,16 +58,16 @@ export function WorkflowExplorer() {
   return <section id="flujo" className={s.workflow} aria-labelledby="workflow-title">
     <div className={base.width}>
       <Reveal onScroll>
-        <p className={base.kicker}><i aria-hidden="true" /> ASÍ TRABAJA EL MOTOR</p>
+        <p className={base.kicker}><i aria-hidden="true" /> HOW THE ENGINE WORKS</p>
         <div className={s.sectionHeading}>
-          <h2 id="workflow-title">Una hipótesis no se aprueba en una sola prueba.</h2>
-          <p>Explorá el recorrido de una idea, desde los datos hasta una evaluación que no usa el mismo histórico del ajuste.</p>
+          <h2 id="workflow-title">One test is not enough.</h2>
+          <p>Follow an idea from raw data through to evaluation on a period held out from tuning.</p>
         </div>
       </Reveal>
       <Reveal onScroll delay={0.10}>
         <div className={s.console}>
-          <div className={s.consoleTop}><span><b aria-hidden="true" /> CUADERNO DE INVESTIGACIÓN / 02</span><span>FLUJO ILUSTRATIVO</span></div>
-          <div className={s.controls} role="group" aria-label="Etapas de investigación">
+          <div className={s.consoleTop}><span><b aria-hidden="true" /> RESEARCH NOTEBOOK / 02</span><span>ILLUSTRATIVE WORKFLOW</span></div>
+          <div className={s.controls} role="group" aria-label="Research stages">
             {workflowStages.map((item,n) => <motion.button key={item.id}
               className={s.stageButton} type="button" aria-pressed={n === index} aria-controls="workflow-stage-panel"
               onClick={() => setIndex(n)}
@@ -100,7 +100,7 @@ function PaperTrace() {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useInView(ref,{ once:true, amount:0.42 });
-  const points = ["Reglas", "Simulación", "Observación"];
+  const points = ["Rules", "Simulation", "Observation"];
   return <div ref={ref} className={s.paperTrace} aria-hidden="true">
     <div className={s.traceTrack}>
       <svg viewBox="0 0 420 20" preserveAspectRatio="none" fill="none">
@@ -124,17 +124,17 @@ export function SimulationStory() {
     <div className={base.width+" "+s.simulationInner}>
       <div>
         <Reveal onScroll><p className={base.kicker}><i aria-hidden="true" /> PAPER TRADING</p>
-          <h2 id="sim-title">Simular no es operar.</h2></Reveal>
-        <Reveal onScroll delay={0.1}><p className={s.simLede}>Además de probar en el pasado, el motor tiene un modo de práctica para observar sus decisiones sin dinero real.</p>
-          <a className={s.textLink} href="#demo">Volver a la demo <span aria-hidden="true">↑</span></a></Reveal>
+          <h2 id="sim-title">Simulation is not live trading.</h2></Reveal>
+        <Reveal onScroll delay={0.1}><p className={s.simLede}>Beyond historical tests, the engine has a practice mode for observing its decisions without real money.</p>
+          <a className={s.textLink} href="#demo">Back to the demo <span aria-hidden="true">↑</span></a></Reveal>
       </div>
       <Reveal onScroll delay={0.14}>
         <div className={s.simPanel}>
-          <div className={s.simBadge}><i aria-hidden="true"/> ENTORNO SIMULADO</div>
+          <div className={s.simBadge}><i aria-hidden="true"/> SIMULATED ENVIRONMENT</div>
           <PaperTrace/>
           <div className={s.simBoundary}>
-            <div><h3>En el motor</h3><p>Observar cómo se habría comportado una regla en un entorno de prueba.</p></div>
-            <div><h3>En esta web</h3><p>Explorar ejemplos ilustrativos. No conecta cuentas, activa el bot ni ejecuta órdenes.</p></div>
+            <div><h3>In the engine</h3><p>Observe how a rule behaves in a test environment.</p></div>
+            <div><h3>On this site</h3><p>Explore illustrative examples. This site does not connect accounts, activate the bot, or place orders.</p></div>
           </div>
         </div>
       </Reveal>
@@ -145,7 +145,7 @@ export function SimulationStory() {
 export function ResearchFaq() {
   return <section id="preguntas" className={s.faq} aria-labelledby="faq-title">
     <div className={base.width+" "+s.faqInner}>
-      <Reveal onScroll><p className={base.kicker}><i aria-hidden="true" /> LÍMITES DE LA HERRAMIENTA</p><h2 id="faq-title">Antes de empezar.</h2></Reveal>
+      <Reveal onScroll><p className={base.kicker}><i aria-hidden="true" /> WHAT TO EXPECT</p><h2 id="faq-title">Before you get started.</h2></Reveal>
       <div>{questions.map(([question,answer],n) => <Reveal key={question} onScroll delay={n * 0.07}><details className={s.question}>
         <summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p>
       </details></Reveal>)}</div>

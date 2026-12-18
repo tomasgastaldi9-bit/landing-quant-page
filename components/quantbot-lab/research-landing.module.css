@@ -72,3 +72,13 @@
 .site{position:relative}
 @media(max-width:600px){.nav{gap:17px}.simNav,.nav .simNav{display:none}}
 @media(max-width:390px){.methodNav,.nav .methodNav{display:none}}
+
+/* Three linked, illustrative checkpoints rather than independent feature cards. */
+.steps{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:linear-gradient(135deg,#14232d,#0e1922 72%);}
+.steps li,.steps li:first-child{position:relative;padding:22px clamp(14px,2.25vw,27px) 25px}
+.steps li:not(:last-child)::after{content:"→";position:absolute;z-index:1;right:-13px;top:17px;width:25px;height:25px;display:grid;place-items:center;background:#14232d;color:var(--cyan);border:1px solid var(--line);border-radius:50%;font-family:var(--mono)}
+.methodVisual{margin:14px 0 18px;padding:9px 10px 11px;background:#0b161f;border:1px solid #29434f;border-radius:9px;overflow:hidden}
+.methodVisual svg{display:block;width:100%;height:auto}
+.methodVisualLabels{display:flex;justify-content:space-between;align-items:center;gap:4px;font:10px var(--mono);color:#bcd1db}
+.methodVisualLabels span:last-child{color:#9aebe4;background:#71e5df13;padding:3px 5px;border-radius:3px}
+@media(max-width:760px){.steps li,.steps li:first-child{padding:20px}.steps li:not(:last-child)::after{content:"↓";top:auto;right:20px;bottom:-13px}.methodVisual svg{max-height:140px}}

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ResearchLanding } from "@/components/quantbot-lab/research-landing";
 
 const publicUrl = "https://quantbot.operia.website";
-const title = "QuantBot · Laboratorio de investigación cuantitativa";
-const description = "Diseñá y evaluá ideas de trading con datos históricos, backtesting y validación independiente. Demo ilustrativa, sin operar capital real.";
+const title = "QuantBot · Quantitative Research Lab";
+const description = "Develop and evaluate trading ideas using historical data, backtesting, and out-of-sample validation. Illustrative demo with no real capital at risk.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -14,15 +14,15 @@ export const metadata: Metadata = {
     description,
     url: publicUrl,
     siteName: "QuantBot",
-    locale: "es_AR",
+    locale: "en_US",
     type: "website",
-    images: [{ url: publicUrl + "/branding/quantbot-lab-og.png", width: 1200, height: 630, alt: "QuantBot. Laboratorio de investigación cuantitativa." }],
+    images: [{ url: publicUrl + "/branding/quantbot-lab-og-en.png", width: 1200, height: 630, alt: "QuantBot. Quantitative Research Lab." }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: [publicUrl + "/branding/quantbot-lab-og.png"],
+    images: [publicUrl + "/branding/quantbot-lab-og-en.png"],
   },
 };
 

@@ -9,17 +9,17 @@ test("four public research stages make the workflow and its boundaries clear", a
   assert.equal(new Set(workflowStages.map(stage => stage.title)).size, 4);
   assert.ok(workflowStages.every(stage => stage.title && stage.copy && stage.marker && stage.detail));
   const copy = JSON.stringify(workflowStages);
-  assert.match(copy, /spot y futuros/i);
-  assert.match(copy, /costos/i);
-  assert.match(copy, /fuera de muestra/i);
+  assert.match(copy, /spot and futures/i);
+  assert.match(copy, /costs/i);
+  assert.match(copy, /out of sample/i);
 });
 test("landed sections expose the engine story without internal strategy details or live-market claims", () => {
   const main = source("components/quantbot-lab/research-landing.tsx");
   const detail = source("components/quantbot-lab/research-story.tsx");
   for (const id of ["flujo", "simulacion", "preguntas"]) assert.match(main + detail, new RegExp('id="' + id + '"'));
   assert.match(detail, /paper trading/i);
-  assert.match(detail, /sin dinero real/i);
-  assert.match(detail, /esta (web|página)/i);
+  assert.match(detail, /without real money/i);
+  assert.match(detail, /this (site|page)/i);
   assert.doesNotMatch(main + detail, /funding_rate|strategy [a-z]\b|api_key|demo-fapi|github\.com|smart routing|rendimiento garantizado/i);
 });
 test("Motion interactions respect accessibility and visible stage status", () => {
